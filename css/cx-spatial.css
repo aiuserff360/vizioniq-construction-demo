@@ -1,0 +1,50 @@
+/* =========================================================
+   VizionIQ for Construction · spatial components (VQ.Site, VQ.Bim)
+   Owned by the SPATIAL agent. Base map styles (.map, .map-ctl, .map-legend, .map-note) live in styles.css.
+   ========================================================= */
+
+/* ---------- site plan ---------- */
+.cx-map .map-legend.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 3px 14px; padding: 6px 11px;
+  max-width: calc(100% - 200px); bottom: 8px; }
+.cx-map .map-legend.row b { margin: 0 2px 0 0; }
+.cx-map .map-legend i { flex: none; }
+.cx-map .map-note { bottom: 9px; }
+.cx-map .cx-zone-hit { cursor: pointer; }
+.cx-map .cx-zone-hit:hover { fill-opacity: .18; stroke: var(--blue); stroke-width: 1.5px; }
+@media (max-width: 900px) { .cx-map .map-legend.row { max-width: calc(100% - 20px); } .cx-map .map-note { display: none; } }
+
+/* ---------- BIM views: figure + legend (side column when wide, strip below when narrow) ---------- */
+.bim { position: relative; display: flex; gap: 14px; align-items: stretch; width: 100%; }
+.bim.below { flex-direction: column; gap: 8px; }
+.bim-fig { position: relative; flex: 1; min-width: 0; }
+.bim-fig > svg { display: block; width: 100%; height: 100%; }
+.bim text { font-family: Inter, system-ui, sans-serif; }
+
+.bim-leg { flex: none; width: 176px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: var(--text); padding: 2px 0; }
+.bim.below .bim-leg { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.bim-leg h5 { margin: 0; font-size: 12px; color: var(--ink); font-weight: 700; }
+.bim-leg .sub { color: var(--text-2); font-size: 11px; line-height: 1.35; margin-top: -3px; }
+.bim.below .bim-leg .sub { margin-top: 0; }
+.bim-leg .grp { display: flex; flex-direction: column; gap: 4px; }
+.bim.below .bim-leg .grp { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.bim-leg .grp > b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; }
+.bim-leg span.it { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.bim-leg i.sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; flex: none; border: 1px solid rgba(11,37,89,.12); }
+.bim-leg i.ln { width: 18px; height: 0; display: inline-block; flex: none; border-top: 2px solid; }
+.bim-leg i.dt { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.bim-leg .ramp { height: 10px; border-radius: 3px; border: 1px solid rgba(11,37,89,.12); }
+.bim-leg .ramp-l { display: flex; justify-content: space-between; color: var(--text-2); font-size: 10.5px; margin-top: 2px; }
+.bim.below .bim-leg .grp.ramp-w { width: 160px; flex-direction: column; align-items: stretch; gap: 3px; }
+
+/* clickable levels, cells, zones and pins */
+.bim [data-do], .bim [data-go] { cursor: pointer; }
+.bim .bim-lv .face { transition: fill-opacity .12s, stroke .12s; }
+.bim .bim-lv:hover .face { stroke: var(--blue); stroke-width: 1.4px; }
+.bim .bim-lv:hover .ghost { fill: var(--blue); fill-opacity: .1; }
+.bim .bim-lv:hover .lvl-t { fill: var(--blue); }
+.bim .bim-cell { transition: stroke .1s; }
+.bim .bim-cell:hover { stroke: var(--ink); stroke-width: 1.6px; }
+.bim .bim-zone:hover { fill-opacity: .22; }
+.bim .bim-pin { transition: transform .1s; transform-box: fill-box; transform-origin: 50% 50%; }
+.bim .bim-pin:hover { transform: scale(1.15); }
+.bim .bim-pin.sel { animation: pinpulse 1.6s infinite; }
