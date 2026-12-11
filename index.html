@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VizionIQ for Construction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2a5e'/%3E%3Cpath d='M7 9l9 15 9-15' fill='none' stroke='%232f8bff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/infra.css">
+<link rel="stylesheet" href="css/cx.css">
+<link rel="stylesheet" href="css/cx-spatial.css">
+<link rel="stylesheet" href="css/cx-viz.css">
+</head>
+<body class="ws-construction">
+<div class="app">
+  <header class="topbar">
+    <div class="brand" onclick="VQ.go(VQ.WS.construction.home)">
+      <div class="brand-name">VIZION<b>IQ</b></div>
+      <div class="brand-sub" id="brand-sub"></div>
+      <div class="brand-motto" id="brand-motto"></div>
+    </div>
+    <div class="brand-tag" id="brand-tag"></div>
+    <div class="search" onclick="VQ.openSearch()"><span id="ic-search"></span><span class="ph" id="search-ph"></span><kbd>/</kbd></div>
+    <div class="ws-switch" id="ws-switch"></div>
+    <div class="top-right">
+      <div class="nation" id="nation"></div>
+      <div class="top-meta">
+        <span class="demo-chip" data-tip="Synthetic project data. Detections, forecasts and integrations are simulated for this demonstration.">Demo data</span><span class="sep"></span>
+        <span class="wx"><span id="ic-sun"></span>24°C · Partly cloudy</span><span class="sep"></span>
+        <span class="date" id="date"></span><span class="sep"></span><span class="time" id="clock"></span><span class="sep"></span>
+        <button class="bell" onclick="VQ.go(VQ.WS[VQ.ws].alerts)" aria-label="Open the risk and intervention center"><span id="ic-bell"></span><i id="bell-n"></i></button>
+        <div class="avatar" data-tip="Signed in as Project Director (demo role)">PD</div>
+      </div>
+    </div>
+  </header>
+  <aside class="rail">
+    <nav id="rail"></nav>
+    <div class="rail-hero"><div class="rail-hero-txt" id="hero-txt"></div></div>
+  </aside>
+  <div class="main-wrap">
+    <main id="main"></main>
+    <footer class="demo" id="demo"></footer>
+  </div>
+</div>
+<div class="ov" id="ov"><div class="box" id="ov-box"></div></div>
+<div class="side-bg" id="side-bg"></div>
+<aside class="side" id="side" aria-label="Details panel"></aside>
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip"></div>
+
+<script>window.VQ_ONLY = 'construction';</script>
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/workspaces.js"></script>
+<script src="js/construction/media-a.js"></script>
+<script src="js/construction/media-b.js"></script>
+<script src="js/construction/data.js"></script>
+<script src="js/construction/state.js"></script>
+<script src="js/construction/panel.js"></script>
+<script src="js/construction/site.js"></script>
+<script src="js/construction/viz.js"></script>
+<script src="js/construction/enterprise.js"></script>
+<script src="js/construction/home.js"></script>
+<script src="js/construction/site-explorer.js"></script>
+<script src="js/construction/progress.js"></script>
+<script src="js/construction/safety.js"></script>
+<script src="js/construction/quality.js"></script>
+<script src="js/construction/workforce.js"></script>
+<script src="js/construction/equipment.js"></script>
+<script src="js/construction/materials.js"></script>
+<script src="js/construction/engineering.js"></script>
+<script src="js/construction/commercial.js"></script>
+<script src="js/construction/risks.js"></script>
+<script src="js/construction/event.js"></script>
+<script src="js/construction/graph.js"></script>
+<script src="js/construction/reports.js"></script>
+<script src="js/journey.js"></script>
+<script>document.getElementById('ic-sun').innerHTML = VQ.I('sun'); VQ.start();</script>
+</body>
+</html>

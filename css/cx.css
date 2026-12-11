@@ -1,0 +1,39 @@
+/* =========================================================
+   VizionIQ for Construction · shell overrides on top of styles.css + infra.css
+   (workspace look, header, side panel, small-screen header). Screen CSS lives in each screen's JS.
+   ========================================================= */
+
+/* sidebar: same density as the refinery rail, construction hero photo at the bottom */
+body.ws-construction .rail-item { padding-top: 8px; padding-bottom: 8px; font-size: 12.5px; }
+body.ws-construction .rail-hero { background: linear-gradient(180deg, rgba(13,49,112,1) 0%, rgba(13,49,112,.15) 45%, rgba(7,26,61,.45) 100%), url(../assets/img/cx-hero.jpg) center bottom / cover no-repeat, #123f86; min-height: 90px; }
+body.ws-construction .brand-motto { font-size: 10.5px; opacity: .85; margin-top: 3px; white-space: nowrap; letter-spacing: .1px; }
+body.ws-construction .brand-sub { font-size: 13px; font-weight: 600; margin-top: 2px; }
+body.ws-construction .brand { width: auto; min-width: calc(var(--rail-w) - 22px); }
+body.ws-construction .brand-tag:empty { display: none; }
+
+/* header: one demo chip, bell count */
+.demo-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 11px; font-size: 11px; font-weight: 700; letter-spacing: .3px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); cursor: default; }
+.demo-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ffc53d; }
+.bell i:empty { display: none; }
+
+/* right-hand details panel (VQ.side) */
+.side-bg { position: fixed; inset: 0; z-index: 40; background: rgba(7,20,48,.32); opacity: 0; pointer-events: none; transition: opacity .18s; }
+.side-bg.show { opacity: 1; pointer-events: auto; }
+.side { position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(460px, 100vw); background: var(--card); box-shadow: -14px 0 40px rgba(7,20,48,.22);
+  transform: translateX(104%); transition: transform .22s ease; overflow-y: auto; padding: 22px 22px 30px; }
+.side.wide { width: min(640px, 100vw); }
+.side.show { transform: none; }
+.side-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--line-2); display: inline-flex; align-items: center; justify-content: center; color: var(--text-2); }
+.side-x:hover { background: var(--line); color: var(--ink); }
+.side-x .ic { width: 16px; height: 16px; }
+
+/* narrow windows: keep the header to one clean line (the refinery header overlapped below 900px) */
+@media (max-width: 1100px) { body.ws-construction .brand-motto { display: none; } .top-right .nation { display: none; } }
+@media (max-width: 900px) {
+  .topbar { gap: 12px; padding: 0 12px; }
+  .top-meta .wx, .top-meta .date, .top-meta .sep { display: none; }
+  .search { min-width: 0; max-width: 220px; }
+  .search .ph { display: none; }
+}
+@media (max-width: 600px) { .top-meta .time, .top-meta .demo-chip { display: none; } .search { max-width: 44px; padding: 0 12px; } .search kbd { display: none; } }
