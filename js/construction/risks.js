@@ -61,7 +61,7 @@
 .cxr-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-2); margin-top: 8px; }
 .cxr-legend i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
 .cxr-tbl .tbl td { vertical-align: top; } .cxr-tbl .cx-chips { max-width: 240px; }
-.cxr-tbl .sc { display: flex; align-items: center; gap: 8px; } .cxr-tbl .sc .cx-score { width: 30px; height: 30px; font-size: 13px; }
+.cxr-tbl .sc { display: flex; align-items: center; gap: 8px; } .cxr-tbl .sc .small { white-space: nowrap; } .cxr-tbl .sc .cx-score { width: 30px; height: 30px; font-size: 13px; }
 .cxr-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; margin-bottom: 12px; }
 .cxr-colh { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); margin-bottom: 8px;
   font-weight: 700; font-size: 13px; color: var(--ink); }
@@ -148,7 +148,7 @@
     { k: 'cat', label: 'Category' },
     { k: 'owner', label: 'Owner', fmt: v => U.chip(v, { label: S().who(v) }) },
     { k: 'score', label: 'Score now', fmt: (v, r) => { const s = S().riskScore(r.id);
-      return `<div class="sc"><span class="cx-score ${s.tone}">${s.score}</span><span class="small t2">${s.L} × ${s.I}<br>was ${r.score}</span></div>`; } },
+      return `<div class="sc"><span class="cx-score ${s.tone}">${s.score}</span><span class="small t2" data-tip="Likelihood ${s.L} × impact ${s.I} now">${s.L} × ${s.I}<br>was ${r.score}</span></div>`; } },
     { k: 'trend', label: 'Trend', fmt: v => v === 'up' ? `<span style="color:var(--crit-ink)" data-tip="Rising over the last 4 weeks">${I('up')}</span>`
       : v === 'down' ? `<span style="color:var(--good-ink)" data-tip="Falling">${I('down')}</span>` : '<span class="t2" data-tip="Steady">Steady</span>' },
     { k: 'events', label: 'Linked events', fmt: (v, r) => (r.events || []).length ? U.chips(r.events.map(e => e), { short: 1 }) : '<span class="t2">None open</span>' },
