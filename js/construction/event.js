@@ -384,7 +384,7 @@
     const down = new Set([ev.id]); let grew = true;
     while (grew) { grew = false; edges.forEach(([a, b]) => { if (down.has(a) && !down.has(b)) { down.add(b); grew = true; } }); }
     return VQ.Viz.dag({ nodes, edges: edges.map(e => ({ from: e[0], to: e[1], label: e[2] || '' })), types: D.ontology.classes, highlight: [...down],
-      highlightLabel: `Downstream of ${ev.id}`, h: H, nodeW: 190 });
+      highlightLabel: `Downstream of ${ev.id}`, h: H, nodeW: 190, minNodeW: 108, minGapX: 26 });
   };
 
   /* ---------- costs for an event: Confirmed vs Estimated ---------- */
