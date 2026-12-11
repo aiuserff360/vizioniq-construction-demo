@@ -737,6 +737,10 @@ VQ.cx = (() => {
       }
     }));
     D.observations.sort((a, b) => a.at < b.at ? -1 : 1);
+    /* review outcome of each closed vision detection: a reviewer confirmed it or dismissed it as a false positive.
+       Dismissals are more likely at lower confidence. Separate seed so the other generated values do not shift. */
+    const rv = VQ.rng(4401);
+    D.observations.forEach(o => { const pFalse = o.conf >= 92 ? 0.04 : o.conf >= 86 ? 0.09 : 0.17; o.review = rv() < pFalse ? 'Dismissed' : 'Confirmed'; });
   })();
   const obs = (id, at, cat, label, cam, locId, o) => ({ id, type: 'Observation', at, cat, domain: (D.obsCats[cat] || {}).domain || o.domain, label, cam, locId,
     parent: locId, sev: (D.obsCats[cat] || {}).sev || 'medium', status: 'Linked to event', ...o });
@@ -972,7 +976,7 @@ VQ.cx = (() => {
       summary: `TC-02 stopped at 09 Dec 14:10 with a slewing-drive hydraulic motor fault (code SLW-HYD-12). Craneworks opened WO-87; the replacement motor is due ${D.fmtDT(TC02.partEta)}. ` +
         `Tower B lifts are down from ${TC02.liftsPlan} a day to ${TC02.liftsNow}, all through TC-01's reach over the north half.`,
       evidence: [
-        { file: 'cx-crane-slew.jpg', boxes: [['slew', 'Slewing drive · hydraulic motor', 'crit']], cam: null, by: 'Craneworks inspection photo', t: '09 Dec 16:30',
+        { file: 'cx-crane-slew.jpg', boxes: [['slew', 'Slewing drive · fault reported', 'crit']], cam: null, by: 'Craneworks inspection photo', t: '09 Dec 16:30',
           caption: 'Oil at the motor housing seal, photographed by the Craneworks engineer.' },
         { file: 'cx-tower-crane.jpg', boxes: [['crane', 'TC-02 · parked, jib free to weathervane', 'warn']], cam: 'CAM-TC01H', t: '11 Dec 08:00', caption: 'TC-02 seen from the TC-01 hook cam.' },
       ],
@@ -1443,7 +1447,7 @@ VQ.cx = (() => {
     ['Tower B L10 poured 17 Nov.', 'Tower C L7 poured 17 Nov.'], ['Tower B L11 poured 26 Nov.', 'Tower C L8 poured 27 Nov.'],
     ['PO-214 load 2 received 04 Dec.', 'L12 bottom mat complete.'], ['Tower C L9 poured 07 Dec.', 'Rain 8–9 Dec; PO-214 balance late; TC-02 down 09 Dec.'],
   ];
-  const HIST_PHOTOS = ['drone-a.jpg', 'cx-site-aerial.jpg', 'drone-c.jpg', 'cx-drone-survey.jpg'];
+  const HIST_PHOTOS = ['cx-drone-survey.jpg', 'cx-site-aerial.jpg', 'cx-tower-c.jpg', 'cx-tower-b.jpg'];
   D.history = D.weeks.map((w, i) => ({ i, date: w, label: `Week of ${D.fmtDate(w)}`, photo: HIST_PHOTOS[i % HIST_PHOTOS.length], source: 'Drone DR-1 survey (Monday)',
     progress: { A: D.progressSeries.A.actual[i], B: D.progressSeries.B.actual[i], C: D.progressSeries.C.actual[i], P: D.progressSeries.P.actual[i],
       project: D.progressSeries.project.actual[i] }, notes: HIST_NOTES[i] }));
